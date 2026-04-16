@@ -1,5 +1,5 @@
 import assert from "assert"
-import { toRobber, toNormal } from "./../src/translators.js"
+import { toRobber, toNormal, toAllsprak } from "./../src/translators.js"
 
 describe("Translators", function () {
     describe("#toRobber", function () {
@@ -10,6 +10,16 @@ describe("Translators", function () {
             assert.strictEqual(toRobber("Hejsan hoppsan!"), "Hohejojsosanon hohopoppopsosanon!")
         })
     })
+
+    describe("#toAllsprak", function () {
+        it("should convert Swedish text correctly", function () {
+            assert.strictEqual(
+                toAllsprak("hej på dig"),
+                               "hallej pallå dallig"
+            )
+        })
+    })
+
     describe("#toNormal", function () {
         it("should work for empty string", function () {
             assert.strictEqual(toNormal(""), "")
